@@ -19,7 +19,7 @@
         "ergebnis/php-cs-fixer-config": "^6.69",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5 || ^12.5",
-        "rector/rector": "^2.3"
+        "rector/rector": "^2.9"
     },
     "conflict": {
         "phpunit/phpunit": "<10"
