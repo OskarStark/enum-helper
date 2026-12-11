@@ -19,7 +19,7 @@ jobs:
                     - "8.3"
                     - "8.4"
                     - "8.5"
-                    - "8.6"
+                    # PHP 8.6 is not supported by friendsofphp/php-cs-fixer yet
 
         steps:
             - name: "Checkout code"
