@@ -22,62 +22,45 @@ abstract class EnumTestCase extends TestCase
     #[Test]
     final public function numberOfValues(): void
     {
-        $class = static::getClass();
-
         self::assertCount(
             static::getNumberOfValues(),
-            $class::cases(),
+            static::getClass()::cases(),
         );
     }
 
     #[Test]
     final public function equalsOneOf(): void
     {
-        $class = static::getClass();
+        $cases = self::getComparableCases();
 
-        if (!\in_array(Comparable::class, array_keys((new \ReflectionClass($class))->getTraits()), true)
-            || 1 === (is_countable($class::cases()) ? \count($class::cases()) : 0)
-        ) {
-            self::assertTrue(true);
+        if (null === $cases || !method_exists($cases[0], 'equalsOneOf')) {
+            $this->expectNotToPerformAssertions();
 
             return;
         }
 
-        $allValues = $class::cases();
-
-        $valueOne = current(\array_slice($allValues, 0, 1));
-        $valueTwo = current(\array_slice($allValues, 1, 1));
+        [$valueOne, $valueTwo] = $cases;
 
         $values = [$valueOne, $valueTwo];
 
         shuffle($values);
 
         self::assertTrue($valueOne->equalsOneOf($values));
-
-        $values = [$valueTwo];
-
-        shuffle($values);
-
-        self::assertFalse($valueOne->equalsOneOf($values));
+        self::assertFalse($valueOne->equalsOneOf([$valueTwo]));
     }
 
     #[Test]
     final public function equals(): void
     {
-        $class = static::getClass();
+        $cases = self::getComparableCases();
 
-        if (!\in_array(Comparable::class, array_keys((new \ReflectionClass($class))->getTraits()), true)
-            || 1 === (is_countable($class::cases()) ? \count($class::cases()) : 0)
-        ) {
-            self::assertTrue(true);
+        if (null === $cases || !method_exists($cases[0], 'equals')) {
+            $this->expectNotToPerformAssertions();
 
             return;
         }
 
-        $allValues = $class::cases();
-
-        $valueOne = current(\array_slice($allValues, 0, 1));
-        $valueTwo = current(\array_slice($allValues, 1, 1));
+        [$valueOne, $valueTwo] = $cases;
 
         self::assertTrue($valueOne->equals($valueOne));
         self::assertFalse($valueOne->equals($valueTwo));
@@ -86,29 +69,47 @@ abstract class EnumTestCase extends TestCase
     #[Test]
     final public function notEquals(): void
     {
-        $class = static::getClass();
+        $cases = self::getComparableCases();
 
-        if (!\in_array(Comparable::class, array_keys((new \ReflectionClass($class))->getTraits()), true)
-            || 1 === (is_countable($class::cases()) ? \count($class::cases()) : 0)
-        ) {
-            self::assertTrue(true);
+        if (null === $cases || !method_exists($cases[0], 'notEquals')) {
+            $this->expectNotToPerformAssertions();
 
             return;
         }
 
-        $allValues = $class::cases();
-
-        $valueOne = current(\array_slice($allValues, 0, 1));
-        $valueTwo = current(\array_slice($allValues, 1, 1));
+        [$valueOne, $valueTwo] = $cases;
 
         self::assertFalse($valueOne->notEquals($valueOne));
         self::assertTrue($valueOne->notEquals($valueTwo));
     }
 
     /**
-     * @phpstan-return class-string
+     * @return class-string<\UnitEnum>
      */
     abstract protected static function getClass(): string;
 
     abstract protected static function getNumberOfValues(): int;
+
+    /**
+     * Returns the first two cases of the enum under test, or null if the enum
+     * does not use the Comparable trait or has less than two cases.
+     *
+     * @return null|array{\UnitEnum, \UnitEnum}
+     */
+    private static function getComparableCases(): ?array
+    {
+        $class = static::getClass();
+
+        if (!\in_array(Comparable::class, class_uses($class), true)) {
+            return null;
+        }
+
+        $cases = $class::cases();
+
+        if (2 > \count($cases)) {
+            return null;
+        }
+
+        return [$cases[0], $cases[1]];
+    }
 }

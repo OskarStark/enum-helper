@@ -13,7 +13,7 @@ HEADER;
 
 use Ergebnis\PhpCsFixer\Config;
 
-$ruleSet = Config\RuleSet\Php81::create()
+$ruleSet = Config\RuleSet\Php82::create()
     ->withHeader($header)
     ->withRules(Config\Rules::fromArray([
         'blank_line_before_statement' => [

@@ -22,18 +22,10 @@ trait ToArray
      */
     public static function toArray(): array
     {
-        $choices = [];
-
-        foreach (self::cases() as $case) {
-            if ($case instanceof \BackedEnum) {
-                $choices[$case->name] = $case->value;
-
-                continue;
-            }
-
-            $choices[$case->name] = $case->name;
-        }
-
-        return $choices;
+        return array_column(
+            self::cases(),
+            is_subclass_of(self::class, \BackedEnum::class) ? 'value' : 'name',
+            'name',
+        );
     }
 }

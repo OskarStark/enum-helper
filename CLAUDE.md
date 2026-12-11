@@ -13,11 +13,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Run PHP-CS-Fixer: `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --diff --verbose`
   - Note: In CI, PHP-CS-Fixer runs without the `--config` flag as it auto-detects the config file
 - Run PHPStan analysis: `vendor/bin/phpstan analyse --configuration=phpstan.neon.dist`
-- Generate PHPStan baseline: `vendor/bin/phpstan analyze --configuration=phpstan.neon.dist --generate-baseline=phpstan-baseline.neon`
 
 ## Architecture Overview
 
-This is a PHP library that provides enum helpers and traits for PHP 8.1+ applications. The library is organized as follows:
+This is a PHP library that provides enum helpers and traits for PHP 8.2+ applications. The library is organized as follows:
 
 ### Core Components
 
@@ -30,7 +29,7 @@ This is a PHP library that provides enum helpers and traits for PHP 8.1+ applica
 
 ### Key Design Decisions
 
-- Uses PHP 8.1+ enum features and requires minimum PHP 8.1
+- Uses PHP 8.1+ enum features and requires minimum PHP 8.2
 - Traits are designed to work with both `BackedEnum` and regular PHP enums
 - The `Comparable` trait checks if an enum is backed and compares by value, otherwise compares by name
 - The `ToArray` trait returns associative arrays with case names as keys
@@ -38,7 +37,7 @@ This is a PHP library that provides enum helpers and traits for PHP 8.1+ applica
 
 ### Testing Approach
 
-- PHPUnit 10+ is used for testing
+- PHPUnit 11.5+ (12 on PHP 8.3+) is used for testing
 - Tests are located in `tests/` with fixtures in `tests/Fixture/`
 - The abstract `EnumTestCase` provides standard enum tests that can be extended
   - When extending `EnumTestCase`, implement `getClass()` to return the FQCN of the enum being tested
@@ -49,6 +48,6 @@ This is a PHP library that provides enum helpers and traits for PHP 8.1+ applica
 ### CI/CD
 
 GitHub Actions workflow runs:
-1. Coding standards check (PHP-CS-Fixer) on PHP 8.1 and 8.2
-2. Static analysis (PHPStan at max level) on PHP 8.1 and 8.2
-3. Tests on PHP 8.1 and 8.2 with both lowest and highest dependency versions (4 test matrix combinations per PHP version)
+1. Coding standards check (PHP-CS-Fixer) on PHP 8.2 - 8.5 (PHP-CS-Fixer does not support PHP 8.6 yet)
+2. Static analysis (PHPStan at max level) on PHP 8.2 - 8.6
+3. Tests on PHP 8.2 - 8.6 with both lowest and highest dependency versions
