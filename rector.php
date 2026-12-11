@@ -19,7 +19,7 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withCache('.build/rector')
-    ->withPhpVersion(PhpVersion::PHP_81)
+    ->withPhpVersion(PhpVersion::PHP_82)
     ->withImportNames(importShortClasses: false)
     ->withParallel()
     ->withPhpSets()
