@@ -13,7 +13,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Run PHP-CS-Fixer: `vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --diff --verbose`
   - Note: In CI, PHP-CS-Fixer runs without the `--config` flag as it auto-detects the config file
 - Run PHPStan analysis: `vendor/bin/phpstan analyse --configuration=phpstan.neon.dist`
-- Generate PHPStan baseline: `vendor/bin/phpstan analyze --configuration=phpstan.neon.dist --generate-baseline=phpstan-baseline.neon`
 
 ## Architecture Overview
 

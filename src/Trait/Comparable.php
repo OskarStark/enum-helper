@@ -17,11 +17,7 @@ trait Comparable
 {
     public function equals(self $enum): bool
     {
-        if ($enum instanceof \BackedEnum) {
-            return $enum->value === $this->value;
-        }
-
-        return $enum->name === $this->name;
+        return $enum === $this;
     }
 
     public function notEquals(self $enum): bool
