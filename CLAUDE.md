@@ -38,7 +38,7 @@ This is a PHP library that provides enum helpers and traits for PHP 8.2+ applica
 
 ### Testing Approach
 
-- PHPUnit 10+ is used for testing
+- PHPUnit 11.5+ (12 on PHP 8.3+) is used for testing
 - Tests are located in `tests/` with fixtures in `tests/Fixture/`
 - The abstract `EnumTestCase` provides standard enum tests that can be extended
   - When extending `EnumTestCase`, implement `getClass()` to return the FQCN of the enum being tested
