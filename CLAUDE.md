@@ -49,6 +49,6 @@ This is a PHP library that provides enum helpers and traits for PHP 8.2+ applica
 ### CI/CD
 
 GitHub Actions workflow runs:
-1. Coding standards check (PHP-CS-Fixer) on PHP 8.2
-2. Static analysis (PHPStan at max level) on PHP 8.2
-3. Tests on PHP 8.2 with both lowest and highest dependency versions
+1. Coding standards check (PHP-CS-Fixer) on PHP 8.2 - 8.6
+2. Static analysis (PHPStan at max level) on PHP 8.2 - 8.6
+3. Tests on PHP 8.2 - 8.6 with both lowest and highest dependency versions
